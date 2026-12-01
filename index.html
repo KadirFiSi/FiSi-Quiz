@@ -69,7 +69,9 @@
     <h2>Allein üben</h2>
     <p class="lead">Wähle Themen und Anzahl.</p>
     <div class="topic-pick" id="soloTopics"></div>
-    <div class="row"><label class="inline">Fragen<select id="soloCount"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
+    <p class="lead">Aufgabentypen</p>
+    <div class="topic-pick" id="soloTypes"></div>
+    <div class="row"><label class="inline">Aufgaben<select id="soloCount"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></label>
     <label class="inline"><input type="checkbox" id="soloTimer" checked> Mit Zeitlimit</label></div>
     <p class="err" id="soloErr"></p>
     <button class="btn primary" id="soloStart">Los geht’s</button>
@@ -79,7 +81,9 @@
     <div class="qhead"><span id="qNum"></span><span id="qTopic" class="pill"></span><span id="qScore"></span></div>
     <div class="timer"><div id="timerBar"></div></div>
     <h2 id="qText" class="qtext"></h2>
-    <div id="answers" class="answers"></div>
+    <div id="answers"></div>
+    <p class="err" id="taskErr"></p>
+    <button class="btn primary hidden" id="submitBtn">Abgeben</button>
     <div id="explain" class="explain hidden"></div>
     <button class="btn primary hidden" id="nextBtn">Weiter</button>
   </section>
@@ -104,6 +108,7 @@
     <label>Spitzname<input id="pNick" maxlength="16"></label>
     <p class="lead">Avatar</p>
     <div id="avatarGrid" class="avatars"></div>
+    <label class="inline"><input type="checkbox" id="pTaunts"> Sprüche bei falschen Antworten anzeigen</label>
     <p class="err" id="profErr"></p>
     <div class="row"><button class="btn primary" id="profSave">Speichern</button><button class="btn ghost" id="logoutBtn">Abmelden</button></div>
   </section>
@@ -119,6 +124,9 @@
     <div class="card">
       <h3>Spiel leiten</h3>
       <div class="topic-pick" id="hostTopics"></div>
+      <p class="lead">Aufgabentypen</p>
+      <div class="topic-pick" id="hostTypes"></div>
+      <label class="inline"><input type="checkbox" id="hostTaunts" checked> Sprüche für den letzten Platz</label>
       <div class="row"><label class="inline">Fragen<select id="hostCount"><option>5</option><option selected>10</option><option>15</option></select></label>
       <label class="inline">Sekunden<select id="hostSec"><option>15</option><option selected>20</option><option>30</option></select></label></div>
       <p class="err" id="hostErr"></p>
@@ -139,7 +147,9 @@
     <div class="qhead"><span id="lNum"></span><span id="lTopic" class="pill"></span><span id="lCount"></span></div>
     <div class="timer"><div id="lTimerBar"></div></div>
     <h2 id="lText" class="qtext"></h2>
-    <div id="lAnswers" class="answers"></div>
+    <div id="lAnswers"></div>
+    <p class="err" id="lErr"></p>
+    <button class="btn primary hidden" id="lSubmit">Abgeben</button>
     <div id="lInfo" class="explain hidden"></div>
     <div id="lBoard" class="board hidden"></div>
     <button class="btn primary hidden" id="lNext">Weiter</button>
@@ -153,6 +163,7 @@
   </section>
 </main>
 <canvas id="confetti" aria-hidden="true"></canvas>
+<div id="sad" class="sad hidden" role="alert"><div class="sad-face" aria-hidden="true">😢</div><p id="sadText" class="sad-bubble"></p></div>
 <script type="module" src="app.js"></script>
 </body>
 </html>

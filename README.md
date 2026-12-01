@@ -1,14 +1,18 @@
-# FiSi Quiz-Arena · Version 1
+# FiSi Quiz-Arena · Version 2
 
 Lernquiz für Fachinformatiker Systemintegration: allein üben oder live gegen die Klasse.
 
-## Dateien
-- `index.html` – Aufbau der Seite
-- `style.css` – Design
-- `app.js` – Spiellogik, Anmeldung, Live-Modus, Musik, Moderator Byte
-- `questions.js` – Fragenkatalog (Netzwerk, IT-Systeme, IT-Sicherheit, WiSo)
+## Inhalt
+- 348 Quizfragen: LF 2 Hardware (aus den Fragenkatalogen der Schule), Netzwerk, IT-Systeme, LF 4 IT-Sicherheit, Projektmanagement, UML, Datenbanken und SQL, WiSo
+- 14 Verbinde-Aufgaben, 10 Reihenfolge- und EPK-Aufgaben, 11 Markier-Aufgaben
+- Netzplan-Rechner mit zufällig erzeugten Netzplänen (nur im Modus „Allein üben“)
 
-## Neue Fragen ergänzen
-In `questions.js` eine Zeile nach diesem Muster einfügen:
-{id:'n16',t:'netz',q:'Frage?',o:['A','B','C','D'],c:0,e:'Erklärung'},
-`t` ist das Thema (netz, sys, sec, wiso), `c` die Nummer der richtigen Antwort (0 bis 3). Die Reihenfolge der Antworten wird im Spiel automatisch gemischt.
+## Dateien
+- index.html, style.css: Aufbau und Design
+- app.js: Spiellogik
+- questions.js: Quizfragen
+- tasks.js: Verbinden, Reihenfolge, Markieren, Netzplan
+
+## Neue Quizfrage ergänzen (questions.js)
+{id:'x1',t:'netz',q:'Frage?',o:['A','B','C','D'],c:0,e:'Erklärung'},
+Themen: lf2, netz, sys, sec, pm, uml, db, wiso. c = Nummer der richtigen Antwort (0 bis 3).
