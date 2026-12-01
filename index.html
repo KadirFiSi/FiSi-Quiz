@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FiSi Quiz-Arena</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎧</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button class="brand" data-go="home" aria-label="Zur Startseite">
+    <span class="plug" aria-hidden="true"><i></i><i></i><i></i><i></i></span>FiSi Quiz-Arena
+  </button>
+  <div class="top-right">
+    <div class="sound">
+      <button id="musicBtn" class="icon-btn" aria-label="Musik ein oder aus">🔇</button>
+      <input id="vol" type="range" min="0" max="100" value="35" aria-label="Lautstärke">
+    </div>
+    <button id="meBtn" class="me hidden" data-go="profile"><span id="meAvatar">🦊</span><span id="meNick"></span></button>
+  </div>
+</header>
+
+<main>
+  <aside class="mascot-wrap" aria-live="polite">
+    <svg id="byte" class="byte" viewBox="0 0 120 120" role="img" aria-label="Moderator Byte">
+      <path class="band" d="M22 60 C22 18 98 18 98 60" fill="none" stroke-width="7" stroke-linecap="round"/>
+      <rect class="head" x="28" y="34" width="64" height="58" rx="18"/>
+      <rect class="screen" x="36" y="44" width="48" height="34" rx="10"/>
+      <circle class="eye l" cx="50" cy="58" r="5"/><circle class="eye r" cx="70" cy="58" r="5"/>
+      <path class="mouth" d="M52 69 Q60 75 68 69" fill="none" stroke-width="3" stroke-linecap="round"/>
+      <rect class="cup" x="14" y="52" width="14" height="24" rx="6"/><rect class="cup" x="92" y="52" width="14" height="24" rx="6"/>
+      <path class="mic" d="M21 76 Q24 96 46 94" fill="none" stroke-width="4" stroke-linecap="round"/>
+      <circle class="micball" cx="48" cy="94" r="5"/>
+      <rect class="antenna" x="57" y="22" width="6" height="12" rx="3"/><circle class="led" cx="60" cy="20" r="5"/>
+    </svg>
+    <p id="bubble" class="bubble">Hi, ich bin Byte! Bereit für ein paar Fragen?</p>
+  </aside>
+
+  <section id="s-auth" class="screen">
+    <h1>Lernen, zocken, bestehen.</h1>
+    <p class="lead">Quiz für Fachinformatiker Systemintegration: allein üben oder live gegen deine Klasse.</p>
+    <div class="card auth">
+      <div class="tabs"><button class="tab on" data-auth="login">Anmelden</button><button class="tab" data-auth="register">Registrieren</button></div>
+      <form id="authForm" novalidate>
+        <label class="reg hidden">Spitzname<input id="aNick" maxlength="16" autocomplete="nickname"></label>
+        <label>E-Mail<input id="aMail" type="email" autocomplete="email"></label>
+        <label>Passwort<input id="aPass" type="password" autocomplete="current-password" minlength="6"></label>
+        <p id="authErr" class="err" role="alert"></p>
+        <button class="btn primary" id="authBtn" type="submit">Anmelden</button>
+      </form>
+      <button class="btn ghost" id="guestBtn">Ohne Konto üben</button>
+      <p class="fine">Gespeichert werden nur E-Mail, Spitzname, Avatar und dein Lernstand.</p>
+    </div>
+  </section>
+
+  <section id="s-home" class="screen hidden">
+    <h1 id="hello">Was spielen wir?</h1>
+    <div class="modes">
+      <button class="mode solo" data-go="soloSetup"><b>Allein üben</b><span>Eigenes Tempo, mit Erklärung nach jeder Frage</span></button>
+      <button class="mode live" data-go="liveMenu"><b>Live-Spiel</b><span>Mit Raumcode gegen deine Klasse, wie Kahoot</span></button>
+      <button class="mode prog" data-go="progress"><b>Mein Fortschritt</b><span>Wie sicher bist du in welchem Thema?</span></button>
+    </div>
+  </section>
+
+  <section id="s-soloSetup" class="screen hidden">
+    <h2>Allein üben</h2>
+    <p class="lead">Wähle Themen und Anzahl.</p>
+    <div class="topic-pick" id="soloTopics"></div>
+    <div class="row"><label class="inline">Fragen<select id="soloCount"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label>
+    <label class="inline"><input type="checkbox" id="soloTimer" checked> Mit Zeitlimit</label></div>
+    <p class="err" id="soloErr"></p>
+    <button class="btn primary" id="soloStart">Los geht’s</button>
+  </section>
+
+  <section id="s-quiz" class="screen hidden">
+    <div class="qhead"><span id="qNum"></span><span id="qTopic" class="pill"></span><span id="qScore"></span></div>
+    <div class="timer"><div id="timerBar"></div></div>
+    <h2 id="qText" class="qtext"></h2>
+    <div id="answers" class="answers"></div>
+    <div id="explain" class="explain hidden"></div>
+    <button class="btn primary hidden" id="nextBtn">Weiter</button>
+  </section>
+
+  <section id="s-result" class="screen hidden">
+    <h2 id="resTitle"></h2>
+    <div class="bigscore"><span id="resRight"></span><small id="resPts"></small></div>
+    <div id="resList" class="reslist"></div>
+    <div class="row"><button class="btn primary" data-go="soloSetup">Nochmal</button><button class="btn ghost" data-go="home">Zur Startseite</button></div>
+  </section>
+
+  <section id="s-progress" class="screen hidden">
+    <h2>Mein Fortschritt</h2>
+    <p class="lead" id="progLead"></p>
+    <div id="progBars" class="progbars"></div>
+    <h3>Letzte Runden</h3>
+    <div id="progGames" class="games"></div>
+  </section>
+
+  <section id="s-profile" class="screen hidden">
+    <h2>Profil</h2>
+    <label>Spitzname<input id="pNick" maxlength="16"></label>
+    <p class="lead">Avatar</p>
+    <div id="avatarGrid" class="avatars"></div>
+    <p class="err" id="profErr"></p>
+    <div class="row"><button class="btn primary" id="profSave">Speichern</button><button class="btn ghost" id="logoutBtn">Abmelden</button></div>
+  </section>
+
+  <section id="s-liveMenu" class="screen hidden">
+    <h2>Live-Spiel</h2>
+    <p class="lead" id="liveNeedLogin"></p>
+    <div class="card">
+      <h3>Mitspielen</h3>
+      <div class="row"><input id="joinCode" inputmode="numeric" maxlength="4" placeholder="Raumcode" class="code-in" aria-label="Raumcode"><button class="btn primary" id="joinBtn">Beitreten</button></div>
+      <p class="err" id="joinErr"></p>
+    </div>
+    <div class="card">
+      <h3>Spiel leiten</h3>
+      <div class="topic-pick" id="hostTopics"></div>
+      <div class="row"><label class="inline">Fragen<select id="hostCount"><option>5</option><option selected>10</option><option>15</option></select></label>
+      <label class="inline">Sekunden<select id="hostSec"><option>15</option><option selected>20</option><option>30</option></select></label></div>
+      <p class="err" id="hostErr"></p>
+      <button class="btn ghost" id="hostBtn">Raum erstellen</button>
+    </div>
+  </section>
+
+  <section id="s-lobby" class="screen hidden">
+    <p class="lead">Raumcode</p>
+    <div class="roomcode" id="lobbyCode">----</div>
+    <p class="lead" id="lobbyHint"></p>
+    <div id="lobbyPlayers" class="players"></div>
+    <button class="btn primary hidden" id="startLive">Spiel starten</button>
+    <button class="btn ghost" id="leaveLobby">Verlassen</button>
+  </section>
+
+  <section id="s-live" class="screen hidden">
+    <div class="qhead"><span id="lNum"></span><span id="lTopic" class="pill"></span><span id="lCount"></span></div>
+    <div class="timer"><div id="lTimerBar"></div></div>
+    <h2 id="lText" class="qtext"></h2>
+    <div id="lAnswers" class="answers"></div>
+    <div id="lInfo" class="explain hidden"></div>
+    <div id="lBoard" class="board hidden"></div>
+    <button class="btn primary hidden" id="lNext">Weiter</button>
+  </section>
+
+  <section id="s-final" class="screen hidden">
+    <h2>Siegerehrung</h2>
+    <div class="podium" id="podium"></div>
+    <div id="finalRest" class="board"></div>
+    <div class="row"><button class="btn primary" id="finalHome">Zur Startseite</button></div>
+  </section>
+</main>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<script type="module" src="app.js"></script>
+</body>
+</html>
